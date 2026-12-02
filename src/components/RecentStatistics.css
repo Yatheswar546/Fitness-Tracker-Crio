@@ -1,0 +1,104 @@
+.recent-statistics {
+  background: #252525;
+  padding: 24px;
+  border-radius: 12px;
+  width: 100%;
+  color: #ffffff;
+}
+
+.recent-statistics h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.statistics-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.statistics-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.statistics-table th,
+.statistics-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #444444;
+  font-size: 14px;
+}
+
+.statistics-table th {
+  color: #aaaaaa;
+  font-weight: 600;
+}
+
+.statistics-table td {
+  color: #eeeeee;
+}
+
+.intake-value {
+  color: #4caf50 !important;
+}
+
+.burned-value {
+  color: #ff9800 !important;
+}
+
+.description-cell {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+
+.statistics-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.statistics-actions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 17px;
+  padding: 5px;
+}
+
+.edit-action {
+  color: #64a5ff;
+}
+
+.delete-action {
+  color: #ff6464;
+}
+
+.statistics-actions button:hover {
+  opacity: 0.7;
+}
+
+.empty-statistics {
+  text-align: center;
+  padding: 40px 15px;
+  color: #cccccc;
+}
+
+.empty-statistics p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.empty-statistics span {
+  font-size: 13px;
+  color: #999999;
+}
+
+@media (max-width: 600px) {
+  .recent-statistics {
+    padding: 16px;
+  }
+
+  .recent-statistics h2 {
+    font-size: 18px;
+  }
+}

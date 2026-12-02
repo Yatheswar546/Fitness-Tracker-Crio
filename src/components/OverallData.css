@@ -1,0 +1,70 @@
+.overall-section {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.overall-section h2 {
+  font-size: 21px;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+.overall-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.overall-card {
+  background: #424242;
+  padding: 22px;
+  border-radius: 10px;
+  border-left: 4px solid #777777;
+  min-width: 0;
+}
+
+.overall-title {
+  font-size: 14px;
+  color: #cccccc;
+  margin-bottom: 14px;
+}
+
+.overall-card h3 {
+  font-size: 27px;
+  color: #ffffff;
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+.overall-card span {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+.overall-card.intake {
+  border-left-color: #4caf50;
+}
+
+.overall-card.burned {
+  border-left-color: #ff9800;
+}
+
+.overall-card.net {
+  border-left-color: #2196f3;
+}
+
+.overall-card.days {
+  border-left-color: #ab83e8;
+}
+
+@media (max-width: 900px) {
+  .overall-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .overall-grid {
+    grid-template-columns: 1fr;
+  }
+}
