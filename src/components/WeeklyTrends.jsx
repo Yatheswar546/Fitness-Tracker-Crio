@@ -1,5 +1,4 @@
 import React from "react";
-
 import {
   ResponsiveContainer,
   BarChart,
@@ -14,34 +13,42 @@ import {
 import "./WeeklyTrends.css";
 
 function WeeklyTrends({ records = [] }) {
-  // Display the chart only after at least one record is added
-  if (records.length === 0) {
-    return null;
-  }
+  const getLocalDateString = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+  };
 
   const today = new Date();
   const weeklyData = [];
 
-  // Generate data for today and the previous 6 days
   for (let i = 6; i >= 0; i--) {
     const date = new Date(today);
     date.setDate(today.getDate() - i);
 
-    const dateString = [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, "0"),
-      String(date.getDate()).padStart(2, "0"),
-    ].join("-");
-
+    const dateString = getLocalDateString(date);
     const record = records.find((item) => item.date === dateString);
 
     weeklyData.push({
+      date: dateString,
       day: date.toLocaleDateString("en-US", {
         weekday: "short",
       }),
       caloriesIntake: record ? Number(record.caloriesIntake) || 0 : 0,
       caloriesBurned: record ? Number(record.caloriesBurned) || 0 : 0,
     });
+  }
+
+  // Show the chart only if at least one record belongs
+  // to the current 7-day period.
+  const hasRecentRecords = records.some((record) =>
+    weeklyData.some((day) => day.date === record.date)
+  );
+
+  if (!hasRecentRecords) {
+    return null;
   }
 
   return (
@@ -56,9 +63,7 @@ function WeeklyTrends({ records = [] }) {
         <ResponsiveContainer width="100%" height={280}>
           <BarChart data={weeklyData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#444" />
-
             <XAxis dataKey="day" stroke="#aaa" />
-
             <YAxis stroke="#aaa" />
 
             <Tooltip

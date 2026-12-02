@@ -7,13 +7,7 @@ function RecentStatistics({ records = [], onEdit, onDelete }) {
     (a, b) => new Date(b.date) - new Date(a.date)
   );
 
-  const formatDate = (date) => {
-    return new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
-  };
+  const formatDate = (date) => date;
 
   return (
     <section className="recent-statistics">
@@ -43,11 +37,11 @@ function RecentStatistics({ records = [], onEdit, onDelete }) {
                   <td>{formatDate(record.date)}</td>
 
                   <td className="intake-value">
-                    {Number(record.caloriesIntake).toLocaleString("en-IN")} kcal
+                    Calories Intake = {Number(record.caloriesIntake)}
                   </td>
 
                   <td className="burned-value">
-                    {Number(record.caloriesBurned).toLocaleString("en-IN")} kcal
+                    Calories Burned = {Number(record.caloriesBurned)}
                   </td>
 
                   <td className="description-cell">

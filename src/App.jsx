@@ -117,7 +117,8 @@ function App() {
           <h1>Health And Fitness Tracker</h1>
           <p>Track your daily calories and monitor your fitness progress.</p>
         </div>
-
+        
+        <h2 className="data-entry-title">Update Today's Data</h2>
         <button
           type="button"
           className="add-record-button"
